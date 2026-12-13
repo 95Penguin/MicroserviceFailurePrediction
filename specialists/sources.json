@@ -1,0 +1,36 @@
+{
+  "art": {
+    "repository_url": "https://github.com/bbyldebb/ART",
+    "commit": "5e177025e1b2c8908bfb906412601c047857ed98",
+    "files": {
+      "models/unified_representation/layers.py": "36a55f2341739f2f7d35c3d9d7126294ba846144313717cff27ef4ee368a8251"
+    }
+  },
+  "anofusion": {
+    "repository_url": "https://github.com/AIOps-Lab-NKU/AnoFusion",
+    "commit": "ae3c4ea98509008844a3eecf7c0bd1529faaba67",
+    "files": {
+      "model/AnoFusion.py": "850a8cbbf2659ca1a6e378462af0fc138ccde4b3e95164638c55588631289dae",
+      "model/GATGRU.py": "66bfbf9020009e381fccd2b9c94d8123b0892174287e3bb488b87e8ebb91dd33",
+      "model/GAT.py": "66fb66606711c24efb033d3f4e55dba9ff7221420c6634734297bc31d6227ade",
+      "model/GTlayer.py": "873f9b40dbff73a515cbce97bf605e9b6b8d1061e813ce93dde4a2238c93d1db",
+      "model/GTblock.py": "e73957c9f702ef72da0d577f48a7b4d14a94b56ea99e8848848fbab8295072f7"
+    }
+  },
+  "tracerca": {
+    "repository_url": "https://github.com/NetManAIOps/TraceRCA",
+    "commit": "b9087c72d201fbb17d724114cd389de4854815ad",
+    "files": {
+      "run_localization_association_rule_mining_20210516.py": "00713770c3be6dc600da1401f6615d1b8e6864ed5cbe56a621ef1680600871b9"
+    }
+  },
+  "microrank": {
+    "repository_url": "https://github.com/IntelligentDDS/MicroRank",
+    "commit": "efd85e8e6f0fad30f6f8aaf0555e3324d8f5f982",
+    "files": {
+      "preprocess_data.py": "c121ea7c4ac800eeec8f0f7f59c56339fac829c330ee606976c62c8f3fa998e8",
+      "online_rca.py": "165030fe0bf99902e6a5e09e094a701e8683d9e97143810a043ad0e01c945db4",
+      "pagerank.py": "faa04241d949fd786a4ee428835698e0b61839cf01433c69e246048a617596aa"
+    }
+  }
+}

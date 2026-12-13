@@ -50,6 +50,11 @@ def make_minutes(ds, archive, work):
 
 def write_folds(ds, work, output):
     output.mkdir(parents=True, exist_ok=True)
+    # Reconstruction and trace baselines require adjudicated normal input minutes.
+    outcomes = output / f"{ds}_outcomes.csv"
+    if outcomes.exists():
+        raise FileExistsError(outcomes)
+    shutil.copyfile(work / "panel" / "outcomes.csv", outcomes)
     for f in range(5):
         arrays = output / f"{ds}_fold{f}.npz"
         meta = arrays.with_suffix(".json")

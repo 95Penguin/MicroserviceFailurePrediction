@@ -17,6 +17,8 @@ NEURAL = (
     "service_tcn",
     "gcn_gru",
     "self_only",
+    "m2",
+    "shuffle",
     "m9",
     "m10",
 )
@@ -67,12 +69,20 @@ class Panel(nn.Module):
         return {"failure_logits": logits, "probability": p, "node_scores": scores}
 
 
-def build(name, data, train, config, external):
+def build(name, data, train, config, external, fold=0):
     """Return the model and matching input tuple without mutating the fold."""
     x, e, m, ends = data["X"], data["E"], data["M"], data["endpoints"]
-    if name in ("m3", "self_only", "m9", "m10"):
+    if name in ("m3", "self_only", "m9", "m10", "shuffle", "m2"):
         net = M3(config)
-        if name == "self_only":
+        if name == "m2":
+            for layer in net.call_layers:
+                layer.mrole.requires_grad_(False)
+                layer.arole.requires_grad_(False)
+        elif name == "shuffle":
+            from .permutation import permute_calls
+
+            e = permute_calls(e, m, fold)
+        elif name == "self_only":
             e, m, ends = e[:, :, :0], m[:, :, :0], ends[:0]
         elif name in ("m9", "m10"):
             e = e.clone()

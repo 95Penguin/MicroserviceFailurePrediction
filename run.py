@@ -25,6 +25,7 @@ from torch.utils.data import DataLoader, TensorDataset
 from baselines import NEURAL, SIMPLE, build, simple
 from m3.metrics import evaluate
 
+RECONSTRUCTION = ("art", "anofusion")
 CONFIG = json.loads(Path(__file__).with_name("config.json").read_text())
 
 
@@ -124,7 +125,7 @@ def run(args):
     np.random.seed(args.seed)
     meta, data, (tr, va, te) = load_fold(args.data, args.dataset, args.fold)
     if args.model in NEURAL:
-        net, inputs = build(args.model, data, tr, CONFIG, args.external)
+        net, inputs = build(args.model, data, tr, CONFIG, args.external, args.fold)
     dest = args.output
     dest.mkdir(parents=True, exist_ok=False)
     report = {
@@ -135,7 +136,11 @@ def run(args):
         "data_sha256": meta["npz_sha256"],
         "services": meta["services"],
     }
-    if args.model in SIMPLE:
+    if args.model in RECONSTRUCTION:
+        from specialists.reconstruct import threshold, train
+
+        get = train(args, meta, data, tr, CONFIG, report)
+    elif args.model in SIMPLE:
         get = simple.fit(args.model, data, meta, tr, args.seed)
     else:
         epochs = 1 if args.smoke else CONFIG["training"]["epochs"]
@@ -151,7 +156,12 @@ def run(args):
             return predict(net, inputs, ix)
 
     validation = get(va)
-    report["validation"] = metrics(data, va, validation)
+    cutoff = (
+        threshold(data["y"][va].numpy(), validation["p"])
+        if args.model in RECONSTRUCTION
+        else None
+    )
+    report["validation"] = metrics(data, va, validation, cutoff)
     np.savez_compressed(dest / "validation.npz", index=va, **validation)
     if args.test:
         scores_test = get(te)
@@ -167,7 +177,7 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("model", choices=NEURAL + SIMPLE)
+    parser.add_argument("model", choices=NEURAL + SIMPLE + RECONSTRUCTION)
     parser.add_argument("--dataset", choices=CONFIG["datasets"], required=True)
     parser.add_argument("--fold", type=int, choices=CONFIG["folds"], default=0)
     parser.add_argument("--seed", type=int, default=42)
