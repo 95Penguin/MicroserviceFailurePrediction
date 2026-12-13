@@ -1,0 +1,4 @@
+# Reference CPU environment (Python 3.12)
+numpy==2.5.4
+torch==2.14.1
+scikit-learn==1.9.1

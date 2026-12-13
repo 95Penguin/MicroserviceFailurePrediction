@@ -1,0 +1,4 @@
+# Separate Eadro CPU environment (Python 3.11)
+numpy==1.26.4
+torch==2.2.2
+dgl==1.1.3

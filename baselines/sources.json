@@ -1,0 +1,14 @@
+{
+  "ltfp": {
+    "url": "https://github.com/mlk12333/LTFP",
+    "commit": "be900faf4830dd4c5429d03eb8e7b279b75f11b7",
+    "file": "src/ltfp/torch_models.py",
+    "sha256": "60b3490c7bdc01552e940d63a90c741dca0dc2acd26b55411ee8ca8ed878ccb0"
+  },
+  "eadro": {
+    "url": "https://github.com/BEbillionaireUSD/Eadro",
+    "commit": "82ff9c9a7a58a9cd2b713aa78754a73c543a15db",
+    "file": "codes/model.py",
+    "sha256": "3ac6338c94946658ef735b7bf607568e9347a0f3f56a7a26258e583d6661510c"
+  }
+}

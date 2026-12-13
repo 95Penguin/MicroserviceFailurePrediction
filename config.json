@@ -1,0 +1,89 @@
+{
+  "datasets": [
+    "ob",
+    "tt"
+  ],
+  "seeds": [
+    42,
+    123
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "horizon_minutes": 1,
+  "history_minutes": 5,
+  "warmup_minutes": 10,
+  "parameters": 152615,
+  "columns": [
+    "metric_cpu",
+    "metric_mem",
+    "metric_diskio",
+    "metric_socket",
+    "observed_cpu",
+    "observed_mem",
+    "observed_diskio",
+    "observed_socket",
+    "trace_span_count",
+    "trace_error_count",
+    "trace_duration_mean_ms",
+    "log_count",
+    "log_error_count",
+    "log_observed",
+    "entry_span_count",
+    "entry_p95_ms",
+    "observed_entry_p95",
+    "observed_entry_baseline",
+    "entry_degradation_score_rolling"
+  ],
+  "feature_groups": [
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    [
+      11,
+      12,
+      13
+    ],
+    [
+      8,
+      9,
+      10,
+      14,
+      15,
+      16,
+      17,
+      18
+    ]
+  ],
+  "service_hidden": 64,
+  "call_hidden": 32,
+  "attention_hidden": 16,
+  "layers": 2,
+  "dropout": 0.1,
+  "roles": {
+    "source_caller": 1,
+    "source_callee": -1,
+    "self": 0
+  },
+  "training": {
+    "epochs": 30,
+    "batch_size": 32,
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "root_weight": 0.5,
+    "checkpoint": "max validation AP, earliest tie",
+    "threshold": "first maximum validation F1 on np.linspace(.05,.95,91)",
+    "cpu_threads": 1
+  }
+}
